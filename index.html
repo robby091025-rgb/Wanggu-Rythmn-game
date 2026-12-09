@@ -13,7 +13,7 @@ button{font:inherit;color:#fff;background:rgba(120,70,255,.35);border:2px solid 
 button:hover{background:rgba(160,100,255,.6)}button:disabled{opacity:.4;cursor:default}
 .card{background:rgba(10,5,30,.72);border:1px solid #96f;border-radius:12px;padding:10px 14px;width:min(420px,92vw);box-sizing:border-box}
 .row{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}.row button{min-width:0;padding:8px 12px}
-#gw{width:min(420px,96vw)}#game{padding:0}canvas#g{width:100%;display:block;border:2px solid #b8f;border-top:0;border-bottom:0;border-radius:0;background:rgba(5,0,20,.7);touch-action:none}
+#gw{width:min(420px,96vw);will-change:transform}#game{padding:0}canvas#g{width:100%;display:block;border:2px solid #b8f;border-top:0;border-bottom:0;border-radius:0;background:rgba(5,0,20,.7);touch-action:none}
 @keyframes b2{0%{transform:scale(1.035) translateY(3.5px) rotate(-.3deg);filter:drop-shadow(0 0 18px #b05cff)}35%{transform:scale(.995) translateY(-1.5px) rotate(.2deg)}65%{transform:scale(1.01) translateY(1px)}100%{transform:none}}.bump2{animation:b2 .22s ease-out}@keyframes b{0%{transform:scale(1.015) translateY(1.5px)}100%{transform:none}}.bump{animation:b .12s ease-out}
 .pv{width:116px;height:84px;display:block}.sk{display:inline-block;margin:4px;padding:6px;border:2px solid #555;border-radius:10px;cursor:pointer}
 .sk.eq{border-color:#5f8}.dim{opacity:.35}.sw{display:inline-block;width:30px;height:30px;border-radius:8px;margin:3px;cursor:pointer;border:2px solid #fff4}.sw.eq{border-color:#fff}
@@ -619,7 +619,7 @@ function hitSnd(l,j,pc){const t=ac.currentTime,v=S.sfx*.16,o=ac.destination,b=[5
 function rel(l){if(!G||G.done||G.pz)return;const t=(G.hold||[])[l];if(!t)return;G.hold[l]=null;const n=now();if(n>=t.t+t.dur-.12){holdOk(t,1)}else{G.hf=1;holdOk(t,Math.max(0,Math.min(1,(n-t.t)/t.dur)))}}
 function holdOk(t,fr){fr=fr==null?1:fr;t.hd=0;t.h=1;const b=Math.round(JS[t.hj||2]*.6*fr),n=now();G.sc+=b;G.msg=fr<1?"Hold "+Math.round(fr*100)+"% +"+b:"Hold +"+b;G.mc=fr<1?"#e8b8ff":"#c9f";G.mt=n;if(fr>=1)(G.ef=G.ef||[]).push({l:t.l,t:n,p:2});(G.fo=G.fo||[]).push({l:t.l,t:n,y:LY,c:S.skin=="c"?RB[S.col]:(SK[S.skin][2]||"#b8f")});if(G.hold)G.hold[t.l]=null}
 function mist(){G.mi++;G.cb=0;G.pc=0;if(G.mi%3==0){G.lv--;if(G.lv<=0)end(0)}}
-const shk=p=>{try{$("gw").animate(p?[{transform:"scale(1.012) translateY(1.6px) rotate(-.1deg)"},{transform:"none"}]:[{transform:"scale(1.006) translateY(.8px)"},{transform:"none"}],{duration:p?160:110,easing:"ease-out"})}catch(e){}};
+const shk=p=>{try{$("gw").animate([{transform:"translate3d(0,"+(p?3:2)+"px,0)"},{transform:"translate3d(0,0,0)"}],{duration:p?150:100,easing:"ease-out"})}catch(e){}};
 function hit(l,lg){if(!G||G.done||G.pz)return;const n=now()-(lg>0&&lg<.15?lg:0);G.fl[l]=n;shk(0);
 let b=null;for(const t of G.tiles)if(!t.h&&!t.hd&&t.l==l&&Math.abs(n-t.t)<.17&&(!b||Math.abs(n-t.t)<Math.abs(n-b.t)))b=t;
 if(!b){G.msg="X";G.mc="#888";G.mt=n;mist();return}
